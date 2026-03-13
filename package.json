@@ -25,5 +25,8 @@
 	},
 	"devDependencies": {
 		"@biomejs/biome": "2.4.6"
+	},
+	"volta": {
+		"node": "24.14.0"
 	}
 }
