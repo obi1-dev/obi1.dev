@@ -1,0 +1,17 @@
+---
+import ThemeToggle from "./ThemeToggle.astro";
+---
+
+<header class="sticky top-0 z-50 border-b border-gray-200 bg-white/80 backdrop-blur-sm dark:border-gray-800 dark:bg-gray-950/80">
+	<div class="mx-auto flex h-14 max-w-3xl items-center justify-between px-4">
+		<a href="/" class="text-lg font-bold text-gray-900 dark:text-white hover:opacity-80 transition-opacity">
+			obi1.dev
+		</a>
+		<nav class="flex items-center gap-4">
+			<a href="/articles" class="text-sm text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white transition-colors">
+				Articles
+			</a>
+			<ThemeToggle />
+		</nav>
+	</div>
+</header>

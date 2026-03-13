@@ -1,13 +1,50 @@
 // @ts-check
 
-import cloudflare from "@astrojs/cloudflare";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
+import { remarkCodeTitle } from "./src/plugins/remark-code-title.ts";
+import { remarkLinkCard } from "./src/plugins/remark-link-card.ts";
+import { remarkZennMessage } from "./src/plugins/remark-zenn-message.ts";
 
 // https://astro.build/config
 export default defineConfig({
-	adapter: cloudflare(),
+	site: "https://obi1.dev",
+	output: "static",
 	vite: {
 		plugins: [tailwindcss()],
+	},
+	markdown: {
+		remarkPlugins: [remarkZennMessage, remarkCodeTitle, remarkLinkCard],
+		shikiConfig: {
+			themes: {
+				light: "github-light",
+				dark: "github-dark",
+			},
+			transformers: [
+				{
+					pre(node) {
+						const raw = this.options.meta?.__raw;
+						if (!raw) return;
+						const match = raw.match(/title=(\S+)/);
+						if (!match) return;
+						const title = match[1];
+
+						// Wrap the <pre> in a container with a title header
+						const preClone = { ...node, children: [...node.children] };
+						node.tagName = "div";
+						node.properties = { class: "code-block-container" };
+						node.children = [
+							{
+								type: "element",
+								tagName: "div",
+								properties: { class: "code-block-title" },
+								children: [{ type: "text", value: title }],
+							},
+							preClone,
+						];
+					},
+				},
+			],
+		},
 	},
 });
