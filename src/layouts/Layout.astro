@@ -1,6 +1,7 @@
 ---
 import "../assets/globals.css";
 import Footer from "../components/Footer.astro";
+import GoogleAdSenseScript from "../components/GoogleAdSenseScript.astro";
 import GoogleAnalyticsScript from "../components/GoogleAnalyticsScript.astro";
 import Header from "../components/Header.astro";
 
@@ -57,6 +58,8 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
 				}
 			})();
 		</script>
+
+		<GoogleAdSenseScript />
 
 		<GoogleAnalyticsScript />
 	</head>
