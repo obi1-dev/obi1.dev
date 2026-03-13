@@ -53,5 +53,4 @@ jobs:
         with:
           accountId: 3395243b686d06c9af422031bf489bfc
           apiToken: ${{ secrets.OBI1_CLOUDFLARE_API_TOKEN }}
-
-      - run: pnpm run deploy:staging
+          command: deploy --env=staging
