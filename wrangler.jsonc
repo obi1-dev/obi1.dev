@@ -1,8 +1,31 @@
 {
-	"compatibility_date": "2026-03-10",
+	"$schema": "node_modules/wrangler/config-schema.json",
 	"name": "obi1-dev",
-	"pages_build_output_dir": "./dist",
+	"compatibility_date": "2026-03-10",
+	"assets": {
+		"directory": "./dist"
+	},
 	"observability": {
 		"enabled": true
+	},
+	"env": {
+		"staging": {
+			"name": "s-obi1-dev",
+			"routes": [
+				{
+					"custom_domain": true,
+					"pattern": "stg.obi1.dev"
+				}
+			]
+		},
+		"production": {
+			"name": "p-obi1-dev",
+			"routes": [
+				{
+					"custom_domain": true,
+					"pattern": "obi1.dev"
+				}
+			]
+		}
 	}
 }
