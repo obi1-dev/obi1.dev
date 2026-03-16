@@ -5,6 +5,14 @@ on:
     branches:
       - main
     types: [closed]
+    paths:
+      - "src/**"
+      - "public/**"
+      - "astro.config.mjs"
+      - "wrangler.jsonc"
+      - "tsconfig.json"
+      - "package.json"
+      - "pnpm-lock.yaml"
 
 permissions:
   contents: read
