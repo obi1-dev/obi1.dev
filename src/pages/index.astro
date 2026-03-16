@@ -3,6 +3,8 @@ import { getCollection } from "astro:content";
 import ArticleCard from "../components/ArticleCard.astro";
 import Layout from "../layouts/Layout.astro";
 
+const ogImage = new URL("/og/index.png", Astro.site).toString();
+
 const articles = (await getCollection("articles"))
 	.filter((article) => article.data.published)
 	.sort((a, b) => {
@@ -12,7 +14,7 @@ const articles = (await getCollection("articles"))
 	});
 ---
 
-<Layout>
+<Layout ogImage={ogImage}>
 	<main class="mx-auto max-w-3xl px-4 py-10">
 		<h1 class="mb-8 text-2xl font-bold text-gray-900 dark:text-white">obi1.dev</h1>
 		<section class="prose">
