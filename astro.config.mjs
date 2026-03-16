@@ -1,5 +1,6 @@
 // @ts-check
 
+import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
 import { remarkCodeTitle } from "./src/plugins/remark-code-title.ts";
@@ -10,6 +11,7 @@ import { remarkZennMessage } from "./src/plugins/remark-zenn-message.ts";
 export default defineConfig({
 	site: "https://obi1.dev",
 	output: "static",
+	integrations: [sitemap()],
 	vite: {
 		plugins: [tailwindcss()],
 	},
