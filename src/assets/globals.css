@@ -150,6 +150,11 @@
 	overflow-x: auto;
 	font-size: 0.875rem;
 	line-height: 1.7;
+	border: 1px solid #e5e7eb;
+}
+
+.dark .prose pre {
+	border-color: #374151;
 }
 
 .prose pre code {
@@ -161,8 +166,8 @@
 }
 
 /* Shiki dual theme: switch to dark CSS variables in dark mode */
-.dark .shiki,
-.dark .shiki span {
+.dark .astro-code,
+.dark .astro-code span {
 	color: var(--shiki-dark) !important;
 	background-color: var(--shiki-dark-bg) !important;
 }
