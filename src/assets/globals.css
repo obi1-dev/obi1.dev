@@ -160,6 +160,13 @@
 	font-size: inherit;
 }
 
+/* Shiki dual theme: switch to dark CSS variables in dark mode */
+.dark .shiki,
+.dark .shiki span {
+	color: var(--shiki-dark) !important;
+	background-color: var(--shiki-dark-bg) !important;
+}
+
 /* Images */
 .prose img {
 	max-width: 100%;
