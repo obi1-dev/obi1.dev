@@ -3,6 +3,8 @@ import { getCollection } from "astro:content";
 import ArticleCard from "../components/ArticleCard.astro";
 import Layout from "../layouts/Layout.astro";
 
+const ogImage = new URL("/og/index.png", Astro.site).toString();
+
 const articles = (await getCollection("articles"))
 	.filter((article) => article.data.published)
 	.sort((a, b) => {
@@ -12,21 +14,34 @@ const articles = (await getCollection("articles"))
 	});
 ---
 
-<Layout>
-	<main class="mx-auto max-w-3xl px-4 py-10">
+<Layout ogImage={ogImage}>
+	<main class="mx-auto max-w-4xl px-4 py-10">
 		<h1 class="mb-8 text-2xl font-bold text-gray-900 dark:text-white">obi1.dev</h1>
 		<section class="prose">
 			<p>
 				Web Application Engineer
 			</p>
 		</section>
-		<h2 class="mb-4 text-xl font-bold text-gray-900 dark:text-white">Articles</h2>
-		<div class="flex flex-col gap-3">
+		<div class="mb-4 flex items-center justify-between">
+			<h2 class="text-xl font-bold text-gray-900 dark:text-white">Articles</h2>
+			<div class="flex items-center gap-1 rounded-lg border border-gray-200 p-1 dark:border-gray-700">
+				<button id="btn-grid" type="button" aria-label="グリッド表示" class="view-toggle-btn rounded-md p-1.5 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300">
+					<svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
+						<path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 0 1 6 3.75h2.25A2.25 2.25 0 0 1 10.5 6v2.25a2.25 2.25 0 0 1-2.25 2.25H6a2.25 2.25 0 0 1-2.25-2.25V6ZM3.75 15.75A2.25 2.25 0 0 1 6 13.5h2.25a2.25 2.25 0 0 1 2.25 2.25V18a2.25 2.25 0 0 1-2.25 2.25H6A2.25 2.25 0 0 1 3.75 18v-2.25ZM13.5 6a2.25 2.25 0 0 1 2.25-2.25H18A2.25 2.25 0 0 1 20.25 6v2.25A2.25 2.25 0 0 1 18 10.5h-2.25a2.25 2.25 0 0 1-2.25-2.25V6ZM13.5 15.75a2.25 2.25 0 0 1 2.25-2.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-2.25A2.25 2.25 0 0 1 13.5 18v-2.25Z" />
+					</svg>
+				</button>
+				<button id="btn-list" type="button" aria-label="リスト表示" class="view-toggle-btn rounded-md p-1.5 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300">
+					<svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
+						<path stroke-linecap="round" stroke-linejoin="round" d="M3.75 12h16.5m-16.5 3.75h16.5M3.75 19.5h16.5M5.625 4.5h12.75a1.875 1.875 0 0 1 0 3.75H5.625a1.875 1.875 0 0 1 0-3.75Z" />
+					</svg>
+				</button>
+			</div>
+		</div>
+		<div id="articles-grid" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
 			{articles.map((article) => (
 				<ArticleCard
 					slug={article.id}
 					title={article.data.title}
-					emoji={article.data.emoji}
 					topics={article.data.topics}
 					publishedAt={article.data.published_at}
 				/>
@@ -34,3 +49,42 @@ const articles = (await getCollection("articles"))
 		</div>
 	</main>
 </Layout>
+
+<script is:inline>
+(function () {
+	const STORAGE_KEY = "article-view";
+	const grid = document.getElementById("articles-grid");
+	const btnGrid = document.getElementById("btn-grid");
+	const btnList = document.getElementById("btn-list");
+	const activeClass = ["text-gray-900", "bg-gray-100", "dark:text-white", "dark:bg-gray-800"];
+
+	function setView(mode) {
+		localStorage.setItem(STORAGE_KEY, mode);
+		const isGrid = mode === "grid";
+
+		// Toggle container layout
+		grid.classList.toggle("grid-cols-1", !isGrid);
+		grid.classList.toggle("sm:grid-cols-2", isGrid);
+		grid.classList.toggle("lg:grid-cols-3", isGrid);
+
+		// Toggle card visibility
+		grid.querySelectorAll(".article-card-grid").forEach(function (el) {
+			el.classList.toggle("hidden", !isGrid);
+			el.style.display = isGrid ? "" : "none";
+		});
+		grid.querySelectorAll(".article-card-list").forEach(function (el) {
+			el.classList.toggle("hidden", isGrid);
+			el.style.display = isGrid ? "none" : "";
+		});
+
+		// Toggle button active state
+		[btnGrid, btnList].forEach(function (btn) { btn.classList.remove.apply(btn.classList, activeClass); });
+		(isGrid ? btnGrid : btnList).classList.add.apply((isGrid ? btnGrid : btnList).classList, activeClass);
+	}
+
+	btnGrid.addEventListener("click", function () { setView("grid"); });
+	btnList.addEventListener("click", function () { setView("list"); });
+
+	setView(localStorage.getItem(STORAGE_KEY) || "grid");
+})();
+</script>

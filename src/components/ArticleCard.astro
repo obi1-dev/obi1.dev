@@ -2,12 +2,11 @@
 interface Props {
 	slug: string;
 	title: string;
-	emoji: string;
 	topics: string[];
 	publishedAt?: Date;
 }
 
-const { slug, title, emoji, topics, publishedAt } = Astro.props;
+const { slug, title, topics, publishedAt } = Astro.props;
 
 const formattedDate = publishedAt
 	? new Intl.DateTimeFormat("ja-JP", {
@@ -18,10 +17,33 @@ const formattedDate = publishedAt
 	: "";
 ---
 
-<a href={`/articles/${slug}`} class="group block rounded-xl border border-gray-200 bg-white p-5 transition-all hover:border-gray-300 hover:shadow-sm dark:border-gray-800 dark:bg-gray-900 dark:hover:border-gray-700">
-	<div class="flex items-start gap-4">
-		<span class="text-3xl leading-none shrink-0" role="img">{emoji}</span>
-		<div class="min-w-0 flex-1">
+<!-- Grid view -->
+<a href={`/articles/${slug}`} class="article-card-grid group block overflow-hidden rounded-xl border border-gray-200 bg-white transition-all hover:border-gray-300 hover:shadow-sm dark:border-gray-800 dark:bg-gray-900 dark:hover:border-gray-700">
+	<img src={`/og/${slug}.png`} alt="" class="w-full aspect-[1200/630]" loading="lazy" />
+	<div class="p-4">
+		<h2 class="text-base font-semibold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors line-clamp-2">
+			{title}
+		</h2>
+		<div class="mt-2 flex flex-wrap items-center gap-2">
+			{topics.map((topic) => (
+				<span class="inline-flex items-center rounded-full bg-gray-100 px-2.5 py-0.5 text-xs text-gray-600 dark:bg-gray-800 dark:text-gray-400">
+					{topic}
+				</span>
+			))}
+			{formattedDate && (
+				<time class="text-xs text-gray-400 dark:text-gray-500" datetime={publishedAt?.toISOString()}>
+					{formattedDate}
+				</time>
+			)}
+		</div>
+	</div>
+</a>
+
+<!-- List view -->
+<a href={`/articles/${slug}`} class="article-card-list group hidden overflow-hidden rounded-xl border border-gray-200 bg-white transition-all hover:border-gray-300 hover:shadow-sm dark:border-gray-800 dark:bg-gray-900 dark:hover:border-gray-700">
+	<div class="flex items-center gap-4">
+		<img src={`/og/${slug}.png`} alt="" class="w-40 sm:w-48 aspect-[1200/630] shrink-0" loading="lazy" />
+		<div class="py-3 pr-4 min-w-0 flex-1">
 			<h2 class="text-base font-semibold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors line-clamp-2">
 				{title}
 			</h2>
