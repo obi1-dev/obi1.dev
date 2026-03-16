@@ -26,7 +26,6 @@ const articles = (await getCollection("articles"))
 				<ArticleCard
 					slug={article.id}
 					title={article.data.title}
-					emoji={article.data.emoji}
 					topics={article.data.topics}
 					publishedAt={article.data.published_at}
 				/>

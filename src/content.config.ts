@@ -6,7 +6,7 @@ const articles = defineCollection({
 	loader: glob({ pattern: "**/*.md", base: "./src/content/articles" }),
 	schema: z.object({
 		title: z.string(),
-		emoji: z.string(),
+		emoji: z.string().optional(),
 		type: z.enum(["tech", "idea"]),
 		topics: z.array(z.string()),
 		published: z.boolean(),

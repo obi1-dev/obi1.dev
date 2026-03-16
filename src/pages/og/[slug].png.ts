@@ -26,16 +26,14 @@ export const getStaticPaths: GetStaticPaths = async () => {
 			params: { slug: article.id },
 			props: {
 				title: article.data.title,
-				emoji: article.data.emoji,
 				topics: article.data.topics,
 			},
 		}));
 };
 
 export const GET: APIRoute = async ({ props }) => {
-	const { title, emoji, topics } = props as {
+	const { title, topics } = props as {
 		title: string;
-		emoji: string;
 		topics: string[];
 	};
 
@@ -71,13 +69,6 @@ export const GET: APIRoute = async ({ props }) => {
 								padding: "60px",
 							},
 							children: [
-								{
-									type: "div",
-									props: {
-										style: { fontSize: "72px", marginBottom: "24px" },
-										children: emoji,
-									},
-								},
 								{
 									type: "div",
 									props: {

@@ -2,12 +2,11 @@
 interface Props {
 	slug: string;
 	title: string;
-	emoji: string;
 	topics: string[];
 	publishedAt?: Date;
 }
 
-const { slug, title, emoji, topics, publishedAt } = Astro.props;
+const { slug, title, topics, publishedAt } = Astro.props;
 
 const formattedDate = publishedAt
 	? new Intl.DateTimeFormat("ja-JP", {
@@ -20,7 +19,6 @@ const formattedDate = publishedAt
 
 <a href={`/articles/${slug}`} class="group block rounded-xl border border-gray-200 bg-white p-5 transition-all hover:border-gray-300 hover:shadow-sm dark:border-gray-800 dark:bg-gray-900 dark:hover:border-gray-700">
 	<div class="flex items-start gap-4">
-		<span class="text-3xl leading-none shrink-0" role="img">{emoji}</span>
 		<div class="min-w-0 flex-1">
 			<h2 class="text-base font-semibold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors line-clamp-2">
 				{title}
