@@ -11,6 +11,9 @@ import { remarkZennMessage } from "./src/plugins/remark-zenn-message.ts";
 export default defineConfig({
 	site: "https://obi1.dev",
 	output: "static",
+	build: {
+		format: "file"
+	},
 	integrations: [sitemap()],
 	vite: {
 		plugins: [tailwindcss()],
