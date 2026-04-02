@@ -12,7 +12,7 @@ export default defineConfig({
 	site: "https://obi1.dev",
 	output: "static",
 	build: {
-		format: "file"
+		format: "file",
 	},
 	integrations: [sitemap()],
 	vite: {
