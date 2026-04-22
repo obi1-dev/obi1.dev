@@ -12,12 +12,12 @@ updates:
       default-days: 7
     groups:
       minor-updates:
-        applies-to: version-update
+        applies-to: version-updates
         update-types:
           - "minor"
           - "patch"
       security-updates:
-        applies-to: security-update
+        applies-to: security-updates
         update-types:
           - "minor"
           - "patch"
