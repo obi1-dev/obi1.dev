@@ -1,7 +1,7 @@
 {
 	"name": "obi1.dev",
 	"type": "module",
-	"version": "0.0.1",
+	"private": true,
 	"engines": {
 		"node": ">=22.12.0"
 	},
@@ -10,9 +10,9 @@
 		"build": "astro build",
 		"preview": "astro preview",
 		"astro": "astro",
-		"check": "astro check && biome check",
-		"check:write": "biome check --write",
-		"deploy:staging": "wrangler deploy --env=staging"
+		"check": "astro check && biome check ./src",
+		"check:write": "biome check --write ./src",
+		"deploy": "wrangler deploy --env=$CLOUDFLARE_ENV"
 	},
 	"dependencies": {
 		"@astrojs/check": "^0.9.7",
@@ -32,7 +32,7 @@
 		"@types/mdast": "^4.0.4"
 	},
 	"volta": {
-		"node": "24.14.0"
+		"node": "24.15.0"
 	},
 	"packageManager": "pnpm@10.32.1"
 }

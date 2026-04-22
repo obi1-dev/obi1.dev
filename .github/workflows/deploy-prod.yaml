@@ -1,11 +1,11 @@
 name: Deploy Production
 
 on:
-  pull_request:
+  push:
     branches:
       - main
-    types: [closed]
     paths:
+      - ".github/workflows/deploy-prod.yaml"
       - "src/**"
       - "public/**"
       - "astro.config.mjs"
@@ -13,21 +13,17 @@ on:
       - "tsconfig.json"
       - "package.json"
       - "pnpm-lock.yaml"
+      - "biome.json"
 
 permissions:
   contents: read
-  id-token: write
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
-env:
-  AWS_REGION: "ap-northeast-1"
-
 jobs:
   ci:
-    if: github.event.pull_request.merged == true
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -35,14 +31,12 @@ jobs:
 
       - uses: actions/setup-node@53b83947a5a98c8d113130e565377fae1a50d02f # 6.3.0
         with:
-          node-version: "24"
+          node-version: "24.15.0"
 
-      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4.3.0
-        with:
-          run_install: true
-          cache: true
-
-      - run: pnpm check
+      - run: |
+          npm install -g pnpm@latest-10
+          pnpm install --frozen-lockfile
+          pnpm check
 
   build-and-deploy:
     runs-on: ubuntu-latest
@@ -55,29 +49,12 @@ jobs:
 
       - uses: actions/setup-node@53b83947a5a98c8d113130e565377fae1a50d02f # 6.3.0
         with:
-          node-version: "24"
+          node-version: "24.15.0"
 
-      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4.3.0
-        with:
-          run_install: true
-          cache: true
-
-      - name: Build Astro project
-        run: pnpm run build
-
-      # OIDCを使ってAWSの短期間クレデンシャルを取得
-      - name: Configure AWS Credentials
-        uses: aws-actions/configure-aws-credentials@8df5847569e6427dd6c4fb1cf565c83acfa8afa7 # v6.0.0
-        with:
-          role-to-assume: ${{ secrets.AWS_GITHUB_ROLE_ARN }}
-          aws-region: ${{ env.AWS_REGION }}
-
-      # S3へのデプロイ (--deleteをつけることで不要になったファイルを削除)
-      - name: Deploy to S3
-        run: |
-          aws s3 sync ./dist s3://${{ secrets.AWS_S3_BUCKET_NAME }} --delete
-
-      # CloudFrontのキャッシュクリア (Invalidation)
-      - name: Clear CloudFront Cache
-        run: |
-          aws cloudfront create-invalidation --distribution-id ${{ secrets.AWS_CLOUDFRONT_DISTRIBUTION_ID }} --paths "/*"
+      - run: |
+          npm install -g pnpm@latest-10
+          pnpm install --frozen-lockfile
+          pnpm run build
+          pnpm run deploy
+        env:
+          CLOUDFLARE_ENV: "production"
