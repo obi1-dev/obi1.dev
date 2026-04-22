@@ -58,3 +58,5 @@ jobs:
           pnpm run deploy
         env:
           CLOUDFLARE_ENV: "production"
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.OBI1_CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.OBI1_CLOUDFLARE_API_TOKEN }}
