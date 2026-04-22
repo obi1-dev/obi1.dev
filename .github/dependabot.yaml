@@ -1,0 +1,24 @@
+version: 2
+
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      time: "09:30"
+      timezone: "Asia/Tokyo"
+      day: "friday"
+    cooldown:
+      default-days: 7
+    groups:
+      minor-updates:
+        applies-to: version-update
+        update-types:
+          - "minor"
+          - "patch"
+      security-updates:
+        applies-to: security-update
+        update-types:
+          - "minor"
+          - "patch"
+    open-pull-requests-limit: 5
