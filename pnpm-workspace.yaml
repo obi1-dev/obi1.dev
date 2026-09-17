@@ -3,7 +3,3 @@ allowBuilds:
   protobufjs: true
   re2: true
   sharp: true
-  workerd: true
-minimumReleaseAgeExclude:
-  - miniflare@4.20260714.0
-  - wrangler@4.112.0
