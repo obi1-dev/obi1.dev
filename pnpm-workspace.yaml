@@ -1,5 +1,14 @@
 allowBuilds:
   esbuild: true
-  protobufjs: true
-  re2: true
   sharp: true
+  workerd: true
+minimumReleaseAgeExclude:
+  - miniflare@5.20260917.0-alpha
+  - wrangler@4.134.0
+overrides:
+  devalue: 5.9.2
+  fflate: 0.7.5
+  fast-uri: 3.1.6
+  js-yaml: 4.3.2
+  smol-toml: 1.7.1
+  svgo: 4.1.0

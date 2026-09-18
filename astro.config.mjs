@@ -2,6 +2,7 @@
 
 import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
+import { unified } from "@astrojs/markdown-remark";
 import { defineConfig } from "astro/config";
 import { remarkCodeTitle } from "./src/plugins/remark-code-title.ts";
 import { remarkLinkCard } from "./src/plugins/remark-link-card.ts";
@@ -19,7 +20,9 @@ export default defineConfig({
 		plugins: [tailwindcss()],
 	},
 	markdown: {
-		remarkPlugins: [remarkZennMessage, remarkCodeTitle, remarkLinkCard],
+		processor: unified({
+			remarkPlugins: [remarkZennMessage, remarkCodeTitle, remarkLinkCard],
+		}),
 		shikiConfig: {
 			themes: {
 				light: "github-light",
