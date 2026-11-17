@@ -253,6 +253,34 @@ summary {
 	padding-left: 48px;
 	border-left: 1px solid var(--line);
 }
+.profile-identity {
+	display: flex;
+	align-items: center;
+	gap: 20px;
+	margin-bottom: 20px;
+}
+.profile-image {
+	width: 72px;
+	height: 72px;
+	flex-shrink: 0;
+	object-fit: contain;
+	border: 1px solid var(--line);
+	border-radius: 4px;
+	background: #fff;
+}
+.profile-person,
+.author-card-person {
+	min-width: 0;
+}
+.profile-identity .profile-name {
+	font-size: 24px;
+	font-weight: 600;
+	line-height: 1.6;
+}
+.profile-identity .profile-role {
+	font-size: 13px;
+	color: var(--muted);
+}
 .project-entry > a {
 	font-size: 19px;
 	font-weight: 600;
@@ -319,9 +347,8 @@ summary {
 }
 .author-card-identity {
 	display: flex;
-	align-items: baseline;
-	flex-wrap: wrap;
-	gap: 4px 16px;
+	align-items: center;
+	gap: 20px;
 	margin-top: 16px;
 }
 .author-card-name {
@@ -877,8 +904,7 @@ summary {
 		padding: 24px 20px;
 	}
 	.author-card-identity {
-		flex-direction: column;
-		gap: 0;
+		gap: 16px;
 	}
 	.article-heading {
 		margin-block: 24px 28px;

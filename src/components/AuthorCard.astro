@@ -1,12 +1,16 @@
 ---
+import { Image } from "astro:assets";
 import { author } from "../data/author";
 ---
 
 <footer class="author-card" aria-labelledby="author-card-title">
 	<h2 id="author-card-title" class="author-card-label">この記事を書いた人</h2>
 	<div class="author-card-identity">
-		<p class="author-card-name"><a href="/#profile">{author.name}</a></p>
-		<p class="author-card-role">{author.role}</p>
+		<Image src={author.image} width={144} height={144} alt="obi1のプロフィール画像" class="profile-image" loading="lazy" />
+		<div class="author-card-person">
+			<p class="author-card-name"><a href="/#profile">{author.name}</a></p>
+			<p class="author-card-role">{author.role}</p>
+		</div>
 	</div>
 	<p class="author-card-bio">{author.bio}</p>
 	<div class="author-card-links">

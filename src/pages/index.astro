@@ -1,4 +1,5 @@
 ---
+import { Image } from "astro:assets";
 import { getCollection } from "astro:content";
 import ArticleCard from "../components/ArticleCard.astro";
 import { author } from "../data/author";
@@ -51,6 +52,13 @@ const articles = (await getCollection("articles"))
 				</div>
 				<div id="profile" class="profile">
 					<h3>プロフィール</h3>
+					<div class="profile-identity">
+						<Image src={author.image} width={144} height={144} alt="obi1のプロフィール画像" class="profile-image" loading="lazy" />
+						<div class="profile-person">
+							<p class="profile-name">{author.name}</p>
+							<p class="profile-role">{author.role}</p>
+						</div>
+					</div>
 					<p>{author.bio}</p>
 					<dl class="profile-facts">
 						<div><dt>書いていること</dt><dd>Web開発、インフラ、技術の記録</dd></div>

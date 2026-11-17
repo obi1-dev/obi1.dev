@@ -64,6 +64,9 @@ for (const width of [320, 375, 390, 768, 1280]) {
 			});
 			if (path !== "/") {
 				await page.locator(".author-card").scrollIntoViewIfNeeded();
+				await page
+					.locator(".author-card img")
+					.evaluate((image) => image.decode());
 				await page.screenshot({ path: `${output}author-${width}.png` });
 			}
 		}
@@ -77,6 +80,12 @@ for (const path of articlePaths) {
 		await page.locator("article > .author-card").count(),
 		1,
 		`One author card on ${path}`,
+	);
+	assert.equal(
+		await page
+			.locator(".author-card img[alt='obi1のプロフィール画像']")
+			.count(),
+		1,
 	);
 	assert.equal(await page.locator(".author-card-name").innerText(), "obi1");
 	assert.equal(
@@ -146,6 +155,7 @@ assert.ok(
 		() => document.documentElement.scrollWidth <= window.innerWidth,
 	),
 );
+await page.locator("#profile img").evaluate((image) => image.decode());
 await page.screenshot({ path: `${output}profile-390.png` });
 
 await page.goto(new URL(articlePaths[0], base).href);
