@@ -17,9 +17,8 @@ const articles = (await getCollection("articles"))
 <Layout ogImage={ogImage}>
 	<main id="main-content" class="home container">
 		<section class="introduction" aria-labelledby="intro-title">
-			<h1 id="intro-title">つくる。<br />書く。<br />積み重ねる。</h1>
 			<div class="intro-copy">
-				<p class="intro-role">{author.role}</p>
+				<h1 id="intro-title" class="intro-role">{author.role}</h1>
 				<p class="intro-lead">Webの開発と、日々の学びを記録しています。</p>
 				<p class="intro-description">使ってみた技術のこと、つくる過程で気づいたこと。<br class="desktop-break" />Webアプリケーションの開発で得た学びを、<br class="desktop-break" />少しずつ書き残しています。</p>
 			</div>

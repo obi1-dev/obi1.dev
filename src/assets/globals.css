@@ -146,18 +146,8 @@ summary {
 	margin-block: 80px 88px;
 	animation: introduction-in 300ms ease-out both;
 }
-.introduction h1 {
-	font-size: clamp(36px, 4.7vw, 56px);
-	font-weight: 700;
-	line-height: 1.4;
-	letter-spacing: -0.045em;
-	margin: 0;
-}
 .intro-copy {
 	max-width: 640px;
-}
-.introduction h1 br {
-	display: none;
 }
 .intro-role {
 	font-weight: 700;
@@ -808,13 +798,6 @@ summary {
 		text-align: left;
 		gap: 28px;
 		margin-block: 40px 48px;
-	}
-	.introduction h1 {
-		font-size: 36px;
-		line-height: 1.45;
-	}
-	.introduction h1 br {
-		display: initial;
 	}
 	.intro-copy {
 		padding-left: 0;
