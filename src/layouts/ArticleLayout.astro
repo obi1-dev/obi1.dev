@@ -1,4 +1,5 @@
 ---
+import AuthorCard from "../components/AuthorCard.astro";
 import Layout from "./Layout.astro";
 
 interface Props {
@@ -67,6 +68,7 @@ const formattedDate = publishedAt
 			<div class="prose article-prose">
 				<slot />
 			</div>
+			<AuthorCard />
 		</article>
 
 		{tableOfContents.length > 0 && (

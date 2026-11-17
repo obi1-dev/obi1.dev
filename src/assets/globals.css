@@ -138,9 +138,11 @@ summary {
 /* Home: a quiet editorial index */
 .introduction {
 	display: grid;
-	grid-template-columns: 0.9fr 1.35fr;
+	grid-template-columns: 1fr;
 	align-items: center;
-	gap: 64px;
+	justify-items: center;
+	text-align: center;
+	gap: 28px;
 	margin-block: 80px 88px;
 	animation: introduction-in 300ms ease-out both;
 }
@@ -152,8 +154,10 @@ summary {
 	margin: 0;
 }
 .intro-copy {
-	padding-left: 48px;
-	border-left: 1px solid var(--line);
+	max-width: 640px;
+}
+.introduction h1 br {
+	display: none;
 }
 .intro-role {
 	font-weight: 700;
@@ -309,6 +313,62 @@ summary {
 }
 .article-main {
 	min-width: 0;
+}
+
+.author-card {
+	margin-top: 64px;
+	padding: 28px 32px;
+	border: 1px solid var(--line);
+	border-radius: 4px;
+	background: #fff;
+}
+.author-card-label {
+	font-size: 13px;
+	font-weight: 500;
+	color: var(--muted);
+}
+.author-card-identity {
+	display: flex;
+	align-items: baseline;
+	flex-wrap: wrap;
+	gap: 4px 16px;
+	margin-top: 16px;
+}
+.author-card-name {
+	font-size: 25px;
+	font-weight: 600;
+	letter-spacing: -0.025em;
+}
+.author-card-name a {
+	color: var(--ink);
+	text-decoration: underline;
+	text-decoration-color: transparent;
+}
+.author-card-name a:hover {
+	color: var(--accent);
+	text-decoration-color: currentColor;
+}
+.author-card-role {
+	font-size: 13px;
+	color: var(--muted);
+}
+.author-card-bio {
+	margin-top: 16px;
+	font-size: 15px;
+	line-height: 1.95;
+}
+.author-card-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 24px;
+	margin-top: 16px;
+	font-size: 13px;
+}
+.author-card-links a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	text-decoration: underline;
 }
 .article-back {
 	display: inline-block;
@@ -640,12 +700,6 @@ summary {
 }
 
 @media (max-width: 1023px) {
-	.introduction {
-		gap: 40px;
-	}
-	.intro-copy {
-		padding-left: 32px;
-	}
 	.desktop-break {
 		display: none;
 	}
@@ -750,12 +804,17 @@ summary {
 	}
 	.introduction {
 		grid-template-columns: 1fr;
+		justify-items: stretch;
+		text-align: left;
 		gap: 28px;
 		margin-block: 40px 48px;
 	}
 	.introduction h1 {
 		font-size: 36px;
 		line-height: 1.45;
+	}
+	.introduction h1 br {
+		display: initial;
 	}
 	.intro-copy {
 		padding-left: 0;
@@ -829,6 +888,14 @@ summary {
 	}
 	.article-shell {
 		margin-top: 24px;
+	}
+	.author-card {
+		margin-top: 48px;
+		padding: 24px 20px;
+	}
+	.author-card-identity {
+		flex-direction: column;
+		gap: 0;
 	}
 	.article-heading {
 		margin-block: 24px 28px;

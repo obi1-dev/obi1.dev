@@ -1,0 +1,17 @@
+---
+import { author } from "../data/author";
+---
+
+<footer class="author-card" aria-labelledby="author-card-title">
+	<h2 id="author-card-title" class="author-card-label">この記事を書いた人</h2>
+	<div class="author-card-identity">
+		<p class="author-card-name"><a href="/#profile">{author.name}</a></p>
+		<p class="author-card-role">{author.role}</p>
+	</div>
+	<p class="author-card-bio">{author.bio}</p>
+	<div class="author-card-links">
+		<a href={author.github} target="_blank" rel="noopener noreferrer">GitHub ↗<span class="sr-only">（新しいタブで開く）</span></a>
+		<a href={author.x} target="_blank" rel="noopener noreferrer">X ↗<span class="sr-only">（新しいタブで開く）</span></a>
+		<a href="/#profile">プロフィールを見る <span aria-hidden="true">→</span></a>
+	</div>
+</footer>

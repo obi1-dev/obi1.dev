@@ -1,6 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import ArticleCard from "../components/ArticleCard.astro";
+import { author } from "../data/author";
 import Layout from "../layouts/Layout.astro";
 
 const ogImage = new URL("/og/index.png", Astro.site).toString();
@@ -18,7 +19,7 @@ const articles = (await getCollection("articles"))
 		<section class="introduction" aria-labelledby="intro-title">
 			<h1 id="intro-title">つくる。<br />書く。<br />積み重ねる。</h1>
 			<div class="intro-copy">
-				<p class="intro-role">Web Application Engineer</p>
+				<p class="intro-role">{author.role}</p>
 				<p class="intro-lead">Webの開発と、日々の学びを記録しています。</p>
 				<p class="intro-description">使ってみた技術のこと、つくる過程で気づいたこと。<br class="desktop-break" />Webアプリケーションの開発で得た学びを、<br class="desktop-break" />少しずつ書き残しています。</p>
 			</div>
@@ -51,12 +52,12 @@ const articles = (await getCollection("articles"))
 				</div>
 				<div id="profile" class="profile">
 					<h3>プロフィール</h3>
-					<p>obi1という名前で、Webアプリケーションの開発をしています。試してみた技術や、開発のなかで得た学びをこのブログにまとめています。</p>
+					<p>{author.bio}</p>
 					<dl class="profile-facts">
 						<div><dt>書いていること</dt><dd>Web開発、インフラ、技術の記録</dd></div>
 						<div><dt>このサイト</dt><dd>技術ブログとポートフォリオ</dd></div>
 					</dl>
-					<a class="profile-link" href="https://github.com/obi1-dev" target="_blank" rel="noopener noreferrer">GitHub ↗<span class="sr-only">（新しいタブで開く）</span></a>
+					<a class="profile-link" href={author.github} target="_blank" rel="noopener noreferrer">GitHub ↗<span class="sr-only">（新しいタブで開く）</span></a>
 				</div>
 			</div>
 		</section>

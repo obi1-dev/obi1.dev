@@ -31,6 +31,16 @@ for (const width of [320, 375, 390, 768, 1280]) {
 	for (const path of ["/", articlePaths[0]]) {
 		await page.goto(new URL(path, base).href);
 		await page.evaluate(() => document.fonts.ready);
+		if (path === "/" && width >= 768) {
+			const centered = await page.locator(".introduction").evaluate((hero) => {
+				const title = hero.querySelector("h1").getBoundingClientRect();
+				return (
+					getComputedStyle(hero).textAlign === "center" &&
+					Math.abs((title.left + title.right) / 2 - window.innerWidth / 2) < 1
+				);
+			});
+			assert.ok(centered, `Hero should be centered at ${width}px`);
+		}
 		assert.equal(await page.locator("main h1").count(), 1);
 		assert.equal(await page.locator("#main-content").count(), 1);
 		assert.ok(
@@ -52,6 +62,10 @@ for (const width of [320, 375, 390, 768, 1280]) {
 			await page.screenshot({
 				path: `${output}${path === "/" ? "home" : "article"}-${width}.png`,
 			});
+			if (path !== "/") {
+				await page.locator(".author-card").scrollIntoViewIfNeeded();
+				await page.screenshot({ path: `${output}author-${width}.png` });
+			}
 		}
 	}
 }
@@ -59,6 +73,16 @@ for (const width of [320, 375, 390, 768, 1280]) {
 // Validate every generated contents link against the real Markdown heading IDs.
 for (const path of articlePaths) {
 	await page.goto(new URL(path, base).href);
+	assert.equal(
+		await page.locator("article > .author-card").count(),
+		1,
+		`One author card on ${path}`,
+	);
+	assert.equal(await page.locator(".author-card-name").innerText(), "obi1");
+	assert.equal(
+		await page.locator('.author-card-links a[href="/#profile"]').count(),
+		1,
+	);
 	const missing = await page
 		.locator(".toc-item a")
 		.evaluateAll((links) =>
@@ -189,6 +213,8 @@ console.log(
 			viewports: [320, 375, 390, 768, 1280],
 			articles: articlePaths.length,
 			checks: [
+				"centered desktop hero",
+				"fixed author card on every article",
 				"no horizontal overflow",
 				"valid contents links",
 				"keyboard menu and Escape",
