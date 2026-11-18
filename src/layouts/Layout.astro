@@ -19,6 +19,8 @@ const {
 
 const pageTitle = title === "obi1.dev" ? title : `${title} | obi1.dev`;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
+const socialImage = ogImage ? new URL(ogImage, Astro.site) : undefined;
+socialImage?.searchParams.set("v", "editorial-20261117");
 ---
 
 <!doctype html>
@@ -26,8 +28,9 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
+		<link rel="icon" type="image/png" sizes="32x32" href="/icons/obi1-32.png" />
+		<link rel="icon" type="image/x-icon" href="/favicon.ico?v=20261118" />
+		<link rel="apple-touch-icon" sizes="180x180" href="/icons/obi1-180.png" />
 		<meta name="generator" content={Astro.generator} />
 		<title>{pageTitle}</title>
 		<meta name="description" content={description} />
@@ -38,7 +41,14 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
 		<meta property="og:title" content={pageTitle} />
 		<meta property="og:description" content={description} />
 		<meta property="og:url" content={canonicalUrl} />
-		{ogImage && <meta property="og:image" content={ogImage} />}
+		{socialImage && <>
+			<meta property="og:image" content={socialImage.toString()} />
+			<meta property="og:image:width" content="1200" />
+			<meta property="og:image:height" content="630" />
+			<meta property="og:image:type" content="image/png" />
+			<meta property="og:image:alt" content={pageTitle} />
+			<meta name="twitter:image" content={socialImage.toString()} />
+		</>}
 		<meta name="twitter:card" content={ogImage ? "summary_large_image" : "summary"} />
 
 		<!-- Fonts -->
@@ -49,23 +59,18 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
 			rel="stylesheet"
 		/>
 
-		<!-- Dark mode (FOUC prevention) -->
-		<script is:inline>
-			(function() {
-				const theme = localStorage.getItem("theme");
-				if (theme === "dark" || (!theme && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
-					document.documentElement.classList.add("dark");
-				}
-			})();
-		</script>
-
 		<GoogleAdSenseScript />
 
 		<GoogleAnalyticsScript />
 	</head>
-	<body class="min-h-screen bg-white text-gray-900 dark:bg-gray-950 dark:text-gray-100">
+	<body>
+		<a class="skip-link" href="#main-content">本文へスキップ</a>
 		<Header />
 		<slot />
 		<Footer />
 	</body>
 </html>
+
+<script>
+	import "../scripts/disclosures";
+</script>

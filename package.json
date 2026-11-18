@@ -5,11 +5,13 @@
 	"scripts": {
 		"dev": "astro dev",
 		"build": "astro build",
+		"build:ci": "pnpm check && pnpm build",
 		"preview": "astro preview",
 		"astro": "astro",
 		"check": "astro check && biome check ./src",
 		"check:write": "biome check --write ./src",
-		"deploy": "wrangler deploy --env=$CLOUDFLARE_ENV"
+		"deploy": "wrangler deploy",
+		"deploy:preview": "wrangler preview"
 	},
 	"dependencies": {
 		"@astrojs/check": "^0.9.10",
@@ -28,7 +30,7 @@
 		"@types/hast": "^3.0.5",
 		"@types/mdast": "^4.0.4",
 		"sharp": "^0.35.4",
-		"wrangler": "^4.134.0"
+		"wrangler": "^4.135.0"
 	},
 	"volta": {
 		"node": "24.18.0"
