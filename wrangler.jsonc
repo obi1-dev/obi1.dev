@@ -8,9 +8,11 @@
 	"observability": {
 		"enabled": true
 	},
+	"previews": {},
 	"env": {
 		"staging": {
 			"name": "s-obi1-dev",
+			"previews": {},
 			"routes": [
 				{
 					"custom_domain": true,
@@ -20,6 +22,7 @@
 		},
 		"production": {
 			"name": "p-obi1-dev",
+			"previews": {},
 			"routes": [
 				{
 					"custom_domain": true,
