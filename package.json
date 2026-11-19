@@ -10,7 +10,8 @@
 		"astro": "astro",
 		"check": "astro check && biome check ./src",
 		"check:write": "biome check --write ./src",
-		"deploy": "wrangler deploy --env=$CLOUDFLARE_ENV"
+		"deploy": "wrangler deploy --env=$CLOUDFLARE_ENV",
+		"deploy:preview": "wrangler versions upload --env=\"${CLOUDFLARE_ENV:-}\""
 	},
 	"dependencies": {
 		"@astrojs/check": "^0.9.12",
