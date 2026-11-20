@@ -4,7 +4,7 @@ Astroで構築したポートフォリオ兼技術ブログ。Cloudflare Worker 
 
 ## ローカル開発
 
-Node.js 24.18.0、pnpm 11.14.0を使用します。pnpmは `package.json` の `packageManager`、Node.jsは `.node-version` と `volta.node` に指定しています。
+Node.js 26.13.1、pnpm 12.21.0を使用します。pnpmは `package.json` の `packageManager`、Node.jsは `.node-version` と `volta.node` に指定しています。
 
 ```sh
 pnpm install --frozen-lockfile
