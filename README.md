@@ -1,10 +1,10 @@
 # obi1.dev
 
-Astro の静的サイト。GitHub Actions で型チェック・Lint を実行し、Cloudflare Workers Builds でビルド・公開する。
+Astroで構築したポートフォリオ兼技術ブログ。Cloudflare Worker `p-obi1-dev` から静的アセットを配信します。
 
 ## ローカル開発
 
-Node.js は `.node-version` / `package.json` の Volta 設定、pnpm は `package.json` の `packageManager` に固定している。
+Node.js 26.13.1、pnpm 12.21.0を使用します。pnpmは `package.json` の `packageManager`、Node.jsは `.node-version` と `volta.node` に指定しています。
 
 ```sh
 pnpm install --frozen-lockfile
@@ -13,53 +13,61 @@ pnpm dev
 
 | コマンド | 用途 |
 | --- | --- |
-| `pnpm check` | Astro の型チェックと Biome の Lint・整形チェック |
-| `pnpm build` | 静的ファイルを `dist/` に生成 |
-| `pnpm preview` | 生成したサイトをローカルで確認 |
+| `pnpm check` | Astroの型チェックとBiomeの検証 |
+| `pnpm build` | 静的サイトを `dist/` へ生成 |
+| `pnpm build:ci` | チェックしてからビルド |
+| `pnpm preview` | ビルド済みサイトのローカルプレビュー |
+| `pnpm exec wrangler deploy --dry-run` | Cloudflareへデプロイせず設定とアセットを検証 |
 
-## CI とデプロイ
+## Workers Buildsによるデプロイ
 
-- **GitHub Actions**: PR と `main` への push で `pnpm check` を実行する。デプロイ用の Cloudflare 認証情報は使用しない。
-- **Workers Builds**: Git 連携によりビルドし、対象ブランチへの push で公開する。PR・ブランチの確認には Worker Previews を使う。
-- **`wrangler.jsonc`**: Worker 名、ドメイン、静的ファイルの場所、Preview 設定を管理する。
+GitHubリポジトリはWorker `p-obi1-dev` に連携済みです。デプロイはCloudflare Workers Buildsが担当し、GitHub Actionsは検証だけを行います。
 
-Workers Builds のコマンドは **Cloudflare Dashboard → 対象 Worker → Settings → Build** で指定する。Wrangler の `build.command` は Workers Builds では実行されないため、設定しない。
+| Workers Builds設定 | Production | Previews Base |
+| --- | --- | --- |
+| 対象ブランチ | `main` | `main`以外（Preview Buildsを有効化） |
+| ルートディレクトリ | `/` | `/` |
+| ビルドコマンド | `pnpm run build:ci` | `pnpm run build:ci` |
+| デプロイ／Previewコマンド | `pnpm run deploy` | `pnpm run deploy:preview` |
 
-Actions と Workers Builds は独立して起動する。CI 成功後だけマージしたい場合は、GitHub のブランチ保護で `ci` チェックを必須にする。
+これらのコマンド・ブランチ設定はCloudflareダッシュボードの **p-obi1-dev → 設定 → ビルド** で管理します。Wranglerの `build.command` に書いてもWorkers Builds側のビルド設定にはなりません。
 
-### Workers Builds の設定
+- `main`へのpushは `wrangler deploy` を実行し、本番ドメイン `obi1.dev` へデプロイします。
+- その他のブランチへのpushは `wrangler preview` を実行し、`p-obi1-dev` 配下にブランチごとのWorker Previewを作成・更新します。本番のアクティブなデプロイは変更しません。
+- Preview URLは `https://<preview-name>-p-obi1-dev.obi1.workers.dev` の形式です。正確なURLはCloudflareのPreview一覧やPRのCloudflareチェックで確認します。
+- DomainsのPreview URLを有効化します。本番の `p-obi1-dev.obi1.workers.dev` は無効のままにします。
+- 本プロジェクトの `previews: {}` は意図的な空設定です。静的アセットの場所はトップレベルの `assets.directory` を使います。将来変数やバインディングを追加する際はPreview側の値も明示してください。
+- Worker PreviewsにはWrangler 4.135.0以上が必要です。依存バージョンはロックファイルで管理します。
+- `wrangler versions upload` はWorker PreviewsではなくVersion URLを作る別機能のため、ブランチのPreviewには使用しません。
 
-本番は `p-obi1-dev` の1 Worker を使い、PR・ブランチの確認はその配下の Previews で行う。名前付きの Wrangler 環境は使用しない。
+### GitHub Actionsからの移行
 
-| 設定 | 値 |
-| --- | --- |
-| Worker 名 | `p-obi1-dev` |
-| ドメイン | `obi1.dev` |
-| Production branch | `main` |
-| Root directory | リポジトリルート |
-| Build command | `pnpm run build` |
-| Deploy command | `pnpm exec wrangler deploy` |
-| Preview command | `pnpm exec wrangler preview` |
+旧 `deploy-prod.yaml` / `deploy-stg.yaml` を削除し、`ci.yaml` でチェック・ビルド・Wrangler dry-runのみ実行します。GitHub側のデプロイ用シークレットや、旧Worker `s-obi1-dev` / `stg.obi1.dev` のリモートリソースは削除しません。この構成ではそれらに新たなデプロイを行いません。
 
-この表は設定手順であり、ダッシュボードの現在値を取得・変更したものではない。Preview builds を有効にすると、同じ Worker 配下にブランチごとの Preview URL が作られる。`--env` や `CLOUDFLARE_ENV` の設定は不要。
+既存のリポジトリルールで旧Actionsのチェック名を必須にしている場合は、新しい `CI / check` とCloudflareのビルドチェックに合わせて見直してください。
 
-現在のビルド設定が参照しているスクリプトも互換用に残している。
+CloudflareのBuildsでAPIトークンが利用できないと表示される場合は、保存済みのBuilds設定とビルドログを確認してください。デプロイ権限のあるトークンが必要ですが、トークン値はリポジトリへ記載しません。
 
-| 既存コマンド | 処理 |
-| --- | --- |
-| `pnpm run build:ci` | `pnpm run build` |
-| `pnpm run deploy` | `wrangler deploy` |
-| `pnpm run deploy:preview` | `wrangler preview` |
+### 手動操作
 
-### Preview 設定
+Cloudflareへの認証がある環境では、ビルド後に以下の操作も可能です。ローカル表示だけなら上記の `pnpm preview` を使ってください。
 
-`wrangler.jsonc` のトップレベルに `previews: {}` を定義している。このサイトは静的ファイルのみを配信するため、Preview 専用の変数・データバインディングは不要。`assets.directory` はトップレベルの `./dist` を使う。
+```sh
+# 本番へデプロイ
+pnpm run deploy
 
-PR・ブランチの確認には公式推奨の `wrangler preview` を使う。`wrangler versions upload` は既存リソースを使う Version URL 用の処理なので、ブランチ Preview には使わない。
+# 現在のブランチをWorker Previewへデプロイ
+pnpm run deploy:preview
+```
 
 ## 公式ドキュメント
 
-- [Workers Builds のコマンド設定](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/)
-- [Previews と Version URLs の使い分け](https://developers.cloudflare.com/workers/previews/compare-workflows/)
-- [Preview 設定と静的ファイル](https://developers.cloudflare.com/workers/previews/configuration/)
-- [Astro の静的サイトを Workers に公開する](https://developers.cloudflare.com/workers/framework-guides/web-apps/astro/#if-you-have-a-static-site)
+2026-11-17時点の以下の仕様を基に設定しています。
+
+- [Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/)
+- [Build configuration](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/)
+- [Build branches](https://developers.cloudflare.com/workers/ci-cd/builds/build-branches/)
+- [Build image](https://developers.cloudflare.com/workers/ci-cd/builds/build-image/)
+- [Worker Previews: Get started](https://developers.cloudflare.com/workers/previews/get-started/)
+- [Worker Previews: Configuration](https://developers.cloudflare.com/workers/previews/configuration/)
+- [Preview hostnames](https://developers.cloudflare.com/workers/previews/custom-domains/)

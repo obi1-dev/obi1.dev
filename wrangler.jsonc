@@ -8,11 +8,13 @@
 	"observability": {
 		"enabled": true
 	},
-	"previews": {},
 	"routes": [
 		{
 			"custom_domain": true,
 			"pattern": "obi1.dev"
 		}
-	]
+	],
+	"preview_urls": true,
+	"workers_dev": false,
+	"previews": {}
 }

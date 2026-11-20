@@ -1,23 +1,25 @@
 ---
-import ThemeToggle from "./ThemeToggle.astro";
+const isHome = Astro.url.pathname === "/";
 ---
 
-<header class="sticky top-0 z-50 border-b border-gray-200 bg-white/80 backdrop-blur-sm dark:border-gray-800 dark:bg-gray-950/80">
-	<div class="mx-auto flex h-14 max-w-5xl items-center justify-between px-4">
-		<a href="/" class="text-lg font-bold text-gray-900 dark:text-white hover:opacity-80 transition-opacity">
-			obi1.dev
-		</a>
-		<nav class="flex items-center gap-4">
-			<a href="/" class="text-sm text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white transition-colors">
-				Top
-			</a>
-			<a href="https://x.com/gardenia_710" target="_blank" class="text-sm text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white transition-colors">
-				X(Twitter)
-			</a>
-			<a href="https://github.com/obi1-dev" target="_blank" class="text-sm text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white transition-colors">
-				GitHub
-			</a>
-			<ThemeToggle />
-		</nav>
-	</div>
+<header class="site-header container">
+	<a href="/" class="site-brand" aria-label="obi1.dev ホーム">obi1.dev</a>
+	<nav class="desktop-nav" aria-label="メインナビゲーション">
+		<a href={isHome ? "#articles" : "/#articles"}>記事</a>
+		<a href="/#profile">プロフィール</a>
+		<a href="https://github.com/obi1-dev" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span><span class="sr-only">（新しいタブで開く）</span></a>
+	</nav>
+	<details class="mobile-menu disclosure">
+		<summary aria-controls="mobile-navigation">
+			<span>メニュー</span>
+			<svg class="menu-icon" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M2 5h14M2 9h14M2 13h14" stroke="currentColor" stroke-width="1.5" /></svg>
+		</summary>
+		<div class="disclosure-content" id="mobile-navigation">
+			<nav aria-label="モバイルナビゲーション">
+				<a href={isHome ? "#articles" : "/#articles"}>記事</a>
+				<a href="/#profile">プロフィール</a>
+				<a href="https://github.com/obi1-dev" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span><span class="sr-only">（新しいタブで開く）</span></a>
+			</nav>
+		</div>
+	</details>
 </header>
