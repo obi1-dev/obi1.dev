@@ -1,3 +1,4 @@
+import { tokens } from "@obi1-dev/design-system";
 import { Resvg } from "@resvg/resvg-js";
 import satori, { type Font } from "satori";
 import { author } from "../data/author";
@@ -8,12 +9,7 @@ interface OpenGraphContent {
 	publishedAt?: Date;
 }
 
-const colors = {
-	ink: "#222322",
-	muted: "#646965",
-	line: "#d8dcda",
-	accent: "#39566b",
-};
+const colors = tokens.color;
 let fonts: Promise<Font[]> | undefined;
 
 function loadFonts(): Promise<Font[]> {
@@ -69,7 +65,7 @@ export async function createOpenGraphImage({
 					height: "100%",
 					display: "flex",
 					flexDirection: "column",
-					background: "#fff",
+					background: colors.paper,
 					color: colors.ink,
 					padding: "48px 64px",
 					fontFamily: "Noto Sans JP",

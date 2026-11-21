@@ -1,22 +1,12 @@
 @import "tailwindcss";
-
-@theme {
-	--font-sans: "Inter", "Noto Sans JP", ui-sans-serif, system-ui, sans-serif;
-	--font-mono: "JetBrains Mono", ui-monospace, monospace;
-}
+/* トークン（色・フォント・余白・角丸・幅）は @obi1-dev/design-system から読み込む。値をここに書かない。 */
+@import "@obi1-dev/design-system/tokens.css";
 
 :root {
 	color-scheme: light;
-	--ink: #222322;
-	--muted: #646965;
-	--line: #d8dcda;
-	--accent: #39566b;
-	--surface: #f5f6f6;
-	--page-width: 1080px;
-	--reading-width: 720px;
 	font-family: var(--font-sans);
 	color: var(--ink);
-	background: #fff;
+	background: var(--paper);
 	font-synthesis: none;
 }
 
@@ -60,7 +50,7 @@ summary {
 	left: 20px;
 	z-index: 10;
 	padding: 8px 16px;
-	background: #fff;
+	background: var(--paper);
 	transform: translateY(-150%);
 }
 .skip-link:focus {
@@ -266,7 +256,7 @@ summary {
 	object-fit: contain;
 	border: 1px solid var(--line);
 	border-radius: 4px;
-	background: #fff;
+	background: var(--paper);
 }
 .profile-person,
 .author-card-person {
@@ -338,7 +328,7 @@ summary {
 	padding: 28px 32px;
 	border: 1px solid var(--line);
 	border-radius: 4px;
-	background: #fff;
+	background: var(--paper);
 }
 .author-card-label {
 	font-size: 13px;
@@ -523,8 +513,8 @@ summary {
 .prose code {
 	font-family: var(--font-mono);
 	font-size: 0.85em;
-	background: #edf1f3;
-	color: #304e63;
+	background: var(--code-bg);
+	color: var(--code-ink);
 	padding: 0.15em 0.35em;
 	border-radius: 3px;
 }
@@ -588,8 +578,8 @@ summary {
 	font-family: var(--font-mono);
 	font-size: 13px;
 	line-height: 1.6;
-	background: #e9edee;
-	color: #414a50;
+	background: var(--code-title-bg);
+	color: var(--code-title-ink);
 	padding: 10px 20px;
 	border: 1px solid var(--line);
 	border-bottom: 0;
@@ -608,7 +598,7 @@ summary {
 	overflow: hidden;
 	text-decoration: none;
 	margin-block: 1.5em;
-	background: #fff;
+	background: var(--paper);
 	transition: border-color 150ms;
 }
 .link-card:hover {
@@ -682,12 +672,12 @@ summary {
 	margin-bottom: 0;
 }
 .callout-info {
-	background: #f0f4f6;
-	border: 1px solid #d4dfe5;
+	background: var(--callout-info-bg);
+	border: 1px solid var(--callout-info-line);
 }
 .callout-warning {
-	background: #faf7ed;
-	border: 1px solid #e4d9b8;
+	background: var(--callout-warning-bg);
+	border: 1px solid var(--callout-warning-line);
 }
 .details-container {
 	border: 1px solid var(--line);
@@ -738,7 +728,7 @@ summary {
 	.toc-mobile {
 		display: block;
 		margin-block: 28px 36px;
-		border: 1px solid #a6b0b5;
+		border: 1px solid var(--line-strong);
 		border-radius: 4px;
 	}
 	.toc-mobile > summary {
