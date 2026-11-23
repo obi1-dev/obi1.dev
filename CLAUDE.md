@@ -7,10 +7,11 @@
 - **正（source of truth）は Claude の Design System アーティファクト**「obi1.dev デザインシステム」: https://claude.ai/artifact/3x4vhEzYhJ7zP1Txyx6W7u
   - トークン（`tokens.json`）、ブランドブック（README・スライド節）、コンポーネントのガイドライン、アセット（ファビコン・プロフィール画像・OG 画像・Marp）を持つ。
   - 非公開のアーティファクト。読むには Claude の Artifact ツールで `read` する。
-- 方針は B「静かな編集室」: 白地、墨の文字、アクセントは青灰 1 色、区切りは 1px の罫線。影・グラデーションは使わず、角丸は最大 4px。ライト専用。経緯と判断は `DESIGN.md`。
+- 骨格は B「静かな編集室」: 白地、墨の文字、区切りは 1px の罫線。影・グラデーションは使わず、角丸は最大 4px。ライト専用。経緯と判断は `DESIGN.md`。
+- ブランドは「冬空と稜線」: 主役は冬空の青（`accent`）、脇役は森（`forest`）、地は雪（`snow`）、差し色は朝焼け（`sunrise`）。モチーフは八ヶ岳連峰の稜線と蓼科山（パッケージの `@obi1-dev/design-system/motifs`）。
 - 値は **`@obi1-dev/design-system` パッケージ**（公開リポジトリ `obi1-dev/design-system`、`package.json` で `github:obi1-dev/design-system#v1.0.0` のようにタグ指定）から読み込む。そのリポジトリはアーティファクトのミラーで、同期は「アーティファクト → design-system リポジトリ」の一方向。
   - CSS: `src/assets/globals.css` が `@obi1-dev/design-system/tokens.css` を import する（`--ink` `--muted` `--line` `--accent` `--surface` `--paper` `--code-*` `--callout-*` `--page-width` `--reading-width` `--font-sans` `--font-mono` など）。
-  - OG 画像: `src/lib/og-image.ts` が `tokens.color` を import する。
+  - OG 画像: `src/lib/og-image.ts` が `tokens.color` と `motifs`（蓼科山）を import する。OG のデザインを変えたら `src/layouts/Layout.astro` の `v` クエリを上げる。
   - Marp: テーマとテンプレートはパッケージの `dist/marp/` にある。
 
 主な値:
@@ -19,7 +20,7 @@
 | --- | --- | --- |
 | `ink` | #222322 | 本文・見出し |
 | `muted` | #646965 | 日付・補助テキスト（13px 以上） |
-| `accent` | #39566b | リンク・技術タグ・フォーカス |
+| `accent` | #24538f | 冬空。リンク・技術タグ・フォーカス・OG 画像の地 |
 | `line` | #d8dcda | 1px の区切り罫線（装飾専用） |
 | `surface` | #f5f6f6 | 表見出し・details |
 

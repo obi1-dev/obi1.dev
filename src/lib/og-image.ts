@@ -1,4 +1,5 @@
 import { tokens } from "@obi1-dev/design-system";
+import { motifSvgs } from "@obi1-dev/design-system/motifs";
 import { Resvg } from "@resvg/resvg-js";
 import satori, { type Font } from "satori";
 import { author } from "../data/author";
@@ -10,6 +11,9 @@ interface OpenGraphContent {
 }
 
 const colors = tokens.color;
+
+// 蓼科山（デザインシステムのモチーフ）。冬空の上に置く色付け済みの SVG をそのまま使う
+const tateshina = `data:image/svg+xml;utf8,${encodeURIComponent(motifSvgs.tateshina)}`;
 let fonts: Promise<Font[]> | undefined;
 
 function loadFonts(): Promise<Font[]> {
@@ -61,52 +65,39 @@ export async function createOpenGraphImage({
 			props: {
 				lang: "ja-JP",
 				style: {
+					position: "relative",
+					// satori 0.63 以降は content-box が既定。padding で 1200×630 からはみ出さないようにする
+					boxSizing: "border-box",
 					width: "100%",
 					height: "100%",
 					display: "flex",
 					flexDirection: "column",
-					background: colors.paper,
-					color: colors.ink,
-					padding: "48px 64px",
+					background: colors.accent,
+					color: colors.paper,
+					padding: "56px 64px",
 					fontFamily: "Noto Sans JP",
 					fontWeight: 400,
 				},
 				children: [
 					{
+						type: "img",
+						props: {
+							src: tateshina,
+							width: 1100,
+							height: 619,
+							// 山の裾が左下の日付・タグにかからない位置
+							style: { position: "absolute", left: 240, bottom: 0 },
+						},
+					},
+					{
 						type: "div",
 						props: {
 							style: {
-								display: "flex",
-								alignItems: "center",
-								justifyContent: "space-between",
-								paddingBottom: 24,
-								borderBottom: `1px solid ${colors.line}`,
+								fontSize: isArticle ? 28 : 22,
+								fontWeight: 700,
+								letterSpacing: isArticle ? "-0.055em" : "0.08em",
 							},
-							children: [
-								{
-									type: "div",
-									props: {
-										style: {
-											fontSize: isArticle ? 32 : 18,
-											fontWeight: isArticle ? 700 : 400,
-											letterSpacing: isArticle ? "-0.04em" : "0.08em",
-											color: isArticle ? colors.ink : colors.muted,
-										},
-										children: isArticle ? "obi1.dev" : "PORTFOLIO / BLOG",
-									},
-								},
-								{
-									type: "div",
-									props: {
-										style: {
-											fontSize: 18,
-											letterSpacing: "0.08em",
-											color: colors.accent,
-										},
-										children: isArticle ? "ARTICLES" : author.name,
-									},
-								},
-							],
+							children: isArticle ? "obi1.dev" : "PORTFOLIO / BLOG",
 						},
 					},
 					{
@@ -117,26 +108,22 @@ export async function createOpenGraphImage({
 								flexDirection: "column",
 								flex: 1,
 								justifyContent: "center",
-								alignItems: isArticle ? "flex-start" : "center",
-								padding: "28px 0",
+								maxWidth: isArticle ? 720 : 640,
 							},
 							children: [
 								{
 									type: "div",
 									props: {
 										style: {
-											display: isArticle ? "block" : "flex",
-											justifyContent: "center",
-											width: "100%",
+											display: "block",
 											fontSize: isArticle
 												? (title?.length ?? 0) > 46
-													? 52
-													: 60
-												: 96,
+													? 50
+													: 56
+												: 104,
 											fontWeight: 700,
-											lineHeight: 1.45,
-											letterSpacing: "-0.035em",
-											textAlign: isArticle ? "left" : "center",
+											lineHeight: isArticle ? 1.45 : 1.1,
+											letterSpacing: isArticle ? "-0.035em" : "-0.055em",
 											wordBreak: "break-word",
 											...(isArticle ? { lineClamp: 3 } : {}),
 										},
@@ -149,9 +136,9 @@ export async function createOpenGraphImage({
 												type: "div",
 												props: {
 													style: {
-														fontSize: 28,
-														marginTop: 16,
-														color: colors.muted,
+														fontSize: 30,
+														marginTop: 20,
+														color: colors.snow,
 													},
 													children: author.role,
 												},
@@ -168,36 +155,26 @@ export async function createOpenGraphImage({
 								display: "flex",
 								alignItems: "center",
 								gap: 28,
-								paddingTop: 24,
-								borderTop: `1px solid ${colors.line}`,
-								minHeight: 56,
-								justifyContent: isArticle ? "space-between" : "center",
+								minHeight: 40,
+								maxWidth: isArticle ? 440 : 560,
+								fontSize: 22,
+								color: colors.snow,
 							},
 							children: isArticle
 								? [
 										{
 											type: "div",
-											props: {
-												style: {
-													display: "block",
-													maxWidth: 840,
-													fontSize: 20,
-													color: colors.accent,
-													lineClamp: 1,
-													wordBreak: "break-word",
-												},
-												children: topics.slice(0, 4).join(" / "),
-											},
+											props: { style: { flexShrink: 0 }, children: date },
 										},
 										{
 											type: "div",
 											props: {
 												style: {
-													fontSize: 20,
-													color: colors.muted,
-													flexShrink: 0,
+													display: "block",
+													lineClamp: 1,
+													wordBreak: "break-word",
 												},
-												children: date,
+												children: topics.slice(0, 4).join(" / "),
 											},
 										},
 									]
@@ -205,7 +182,6 @@ export async function createOpenGraphImage({
 										{
 											type: "div",
 											props: {
-												style: { fontSize: 24 },
 												children: "Webの開発と、日々の学びを記録しています。",
 											},
 										},

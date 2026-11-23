@@ -188,8 +188,8 @@ importers:
         specifier: ^3.7.5
         version: 3.7.5
       '@obi1-dev/design-system':
-        specifier: github:obi1-dev/design-system#v1.0.0
-        version: https://codeload.github.com/obi1-dev/design-system/tar.gz/b48abda955d118ac3721022cd995693d382a56ea
+        specifier: github:obi1-dev/design-system#v1.1.0
+        version: https://codeload.github.com/obi1-dev/design-system/tar.gz/fcde4b7881c68f49f54cf3687f10d38aeb62c4a3
       '@resvg/resvg-js':
         specifier: ^2.6.2
         version: 2.6.2
@@ -967,9 +967,9 @@ packages:
       '@emnapi/core': ^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3
       '@emnapi/runtime': ^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3
 
-  '@obi1-dev/design-system@https://codeload.github.com/obi1-dev/design-system/tar.gz/b48abda955d118ac3721022cd995693d382a56ea':
-    resolution: {gitHosted: true, integrity: sha512-eOmoxRaBSph/10c5AbehnoScp61JCVXog7V6bEJ6KVmBKurCGmn5CJeAvcYwWENnB4/j4//bDNUgasPu1fsFWw==, tarball: https://codeload.github.com/obi1-dev/design-system/tar.gz/b48abda955d118ac3721022cd995693d382a56ea}
-    version: 1.0.0
+  '@obi1-dev/design-system@https://codeload.github.com/obi1-dev/design-system/tar.gz/fcde4b7881c68f49f54cf3687f10d38aeb62c4a3':
+    resolution: {gitHosted: true, integrity: sha512-aseK9DByG/dSFkMlOSZ/Cwsq34nOTB2T5xZuEK2dHtzo7QFwfOWXPYHYQw593R4wTzonoPdHdqqYLwKq1FBL6Q==, tarball: https://codeload.github.com/obi1-dev/design-system/tar.gz/fcde4b7881c68f49f54cf3687f10d38aeb62c4a3}
+    version: 1.1.0
     engines: {node: '>=22'}
 
   '@oslojs/encoding@1.1.0':
@@ -3505,7 +3505,7 @@ snapshots:
       '@tybys/wasm-util': 0.10.5
     optional: true
 
-  '@obi1-dev/design-system@https://codeload.github.com/obi1-dev/design-system/tar.gz/b48abda955d118ac3721022cd995693d382a56ea': {}
+  '@obi1-dev/design-system@https://codeload.github.com/obi1-dev/design-system/tar.gz/fcde4b7881c68f49f54cf3687f10d38aeb62c4a3': {}
 
   '@oslojs/encoding@1.1.0': {}
 
