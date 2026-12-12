@@ -41,5 +41,7 @@
 ## コマンド
 
 - `pnpm dev` / `pnpm build` / `pnpm check`（astro check と biome）
-- 記事は `content/articles/*.md`、画像は `content/images/`（記事から `../images/xxx.png` で参照）。レビュー基準は `.github/instructions/article.instructions.md`。
-- 記事は非公開の記事リポジトリへ分離する予定。読み込み先は `src/lib/content-dir.ts`（`CONTENT_DIR` → `content/` → ダミー記事の `fixtures/`）。手順と構成は `docs/content-repo/README.md`。
+- 記事と画像は非公開の記事リポジトリ `obi1-dev/obi1.dev-articles` にある。このリポジトリにはダミー記事（`fixtures/`）だけを置く。
+- 記事の読み込み先は `src/lib/content-dir.ts`（`CONTENT_DIR` → `content/` → `fixtures/`）。本物の記事で試すときは記事リポジトリを `content/` に clone する。
+- デプロイは記事リポジトリの GitHub Actions が行う。このリポジトリの `main` 更新は `trigger-content-deploy.yaml` が記事リポジトリのデプロイを起動する。構成は `docs/content-repo/README.md`。
+- このリポジトリは公開。記事の本文や下書きの情報を、コミット・Issue・PR・Actions のログに出さない。

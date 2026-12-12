@@ -26,3 +26,6 @@ pnpm-debug.log*
 
 # Cloudflare
 .wrangler/
+
+# 記事リポジトリ（obi1-dev/obi1.dev-articles）の clone 先
+/content/
