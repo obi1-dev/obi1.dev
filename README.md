@@ -19,6 +19,16 @@ pnpm dev
 | `pnpm preview` | ビルド済みサイトのローカルプレビュー |
 | `pnpm exec wrangler deploy --dry-run` | Cloudflareへデプロイせず設定とアセットを検証 |
 
+## 記事データ
+
+記事は `content/articles/`、画像は `content/images/` にあります。読み込み先は次の順で決まります（`src/lib/content-dir.ts`）。
+
+1. 環境変数 `CONTENT_DIR`
+2. リポジトリ直下の `content/`
+3. ダミー記事の `fixtures/`
+
+記事は非公開の記事リポジトリへ分離する予定です。手順と分離後の構成は [docs/content-repo/README.md](docs/content-repo/README.md) にあります。Workers Builds の Git 連携は 2026-12-12 に外しました。分離後は記事リポジトリの GitHub Actions からデプロイします。以下の Workers Builds の節は、連携していたときの設定の記録です。
+
 ## Workers Buildsによるデプロイ
 
 GitHubリポジトリはWorker `p-obi1-dev` に連携済みです。デプロイはCloudflare Workers Buildsが担当し、GitHub Actionsは検証だけを行います。

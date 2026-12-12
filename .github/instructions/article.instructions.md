@@ -1,5 +1,5 @@
 ---
-applyTo: "src/content/articles/**/*.md"
+applyTo: "content/articles/**/*.md"
 ---
 
 # 記事コンテンツレビュー基準

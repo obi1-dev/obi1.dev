@@ -1,9 +1,10 @@
 import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
+import { articlesDir } from "./lib/content-dir";
 
 const articles = defineCollection({
-	loader: glob({ pattern: "**/*.md", base: "./src/content/articles" }),
+	loader: glob({ pattern: "**/*.md", base: articlesDir }),
 	schema: z.object({
 		title: z.string(),
 		emoji: z.string().optional(),

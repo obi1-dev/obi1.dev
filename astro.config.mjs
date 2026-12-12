@@ -1,12 +1,16 @@
 // @ts-check
 
+import { fileURLToPath } from "node:url";
 import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 import { unified } from "@astrojs/markdown-remark";
 import { defineConfig } from "astro/config";
+import { contentDir } from "./src/lib/content-dir.ts";
 import { remarkCodeTitle } from "./src/plugins/remark-code-title.ts";
 import { remarkLinkCard } from "./src/plugins/remark-link-card.ts";
 import { remarkZennMessage } from "./src/plugins/remark-zenn-message.ts";
+
+console.info(`[content] 記事データ: ${contentDir}`);
 
 // https://astro.build/config
 export default defineConfig({
@@ -18,6 +22,10 @@ export default defineConfig({
 	integrations: [sitemap()],
 	vite: {
 		plugins: [tailwindcss()],
+		server: {
+			// CONTENT_DIR がリポジトリ外（記事リポジトリの隣など）でも dev で画像を読めるようにする
+			fs: { allow: [fileURLToPath(new URL(".", import.meta.url)), contentDir] },
+		},
 	},
 	markdown: {
 		processor: unified({

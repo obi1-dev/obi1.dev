@@ -1,0 +1,29 @@
+name: Trigger content deploy
+
+# アプリ側の main が更新されたら、記事リポジトリのデプロイを起動する。
+# ビルドとデプロイは記事リポジトリの Actions で行う（公開リポジトリのログに記事を出さないため）。
+#
+# 必要な設定（リポジトリ変数が未設定のあいだはスキップする）:
+#   vars.CONTENT_REPOSITORY  例: obi1-dev/obi1.dev-articles
+#   secrets.CONTENT_REPO_TOKEN  記事リポジトリだけに絞った Actions: write の fine-grained PAT
+
+on:
+  push:
+    branches: [main]
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: true
+
+jobs:
+  trigger:
+    if: ${{ vars.CONTENT_REPOSITORY != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: gh workflow run deploy.yaml --repo "$CONTENT_REPOSITORY" --ref main --field site_ref="$GITHUB_SHA"
+        env:
+          GH_TOKEN: ${{ secrets.CONTENT_REPO_TOKEN }}
+          CONTENT_REPOSITORY: ${{ vars.CONTENT_REPOSITORY }}
