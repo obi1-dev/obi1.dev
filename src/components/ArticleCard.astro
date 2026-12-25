@@ -20,9 +20,19 @@ const formattedDate = publishedAt
 ---
 
 <li class="article-row">
-	{formattedDate ? <time datetime={publishedAt?.toISOString()}>{formattedDate}</time> : <span class="article-date-empty" aria-hidden="true">—</span>}
-	<h3><a href={`/articles/${slug}`}>{title}</a></h3>
+	{formattedDate ? (
+		<time datetime={publishedAt?.toISOString()}>{formattedDate}</time>
+	) : (
+		<span class="article-date-empty" aria-hidden="true">
+			—
+		</span>
+	)}
+	<h3>
+		<a href={`/articles/${slug}`}>{title}</a>
+	</h3>
 	<ul class="article-topics" aria-label="トピック">
-		{topics.map((topic) => <li>{topic}</li>)}
+		{topics.map((topic) => (
+			<li>{topic}</li>
+		))}
 	</ul>
 </li>

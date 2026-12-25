@@ -19,41 +19,86 @@ const articles = (await getCollection("articles"))
 	<main id="main-content" class="home container">
 		<section class="introduction" aria-labelledby="intro-title">
 			<div class="intro-copy">
-				<h1 id="intro-title" class="intro-role">{author.role}</h1>
+				<h1 id="intro-title" class="intro-role">
+					{author.role}
+				</h1>
 				<p class="intro-lead">Webの開発と、日々の学びを記録しています。</p>
-				<p class="intro-description">使ってみた技術のこと、つくる過程で気づいたこと。<br class="desktop-break" />Webアプリケーションの開発で得た学びを、<br class="desktop-break" />少しずつ書き残しています。</p>
+				<p class="intro-description">
+					使ってみた技術のこと、つくる過程で気づいたこと。
+					<br class="desktop-break" />
+					Webアプリケーションの開発で得た学びを、
+					<br class="desktop-break" />
+					少しずつ書き残しています。
+				</p>
 			</div>
 		</section>
-		<section id="articles" class="articles-section" aria-labelledby="articles-title">
+		<section
+			id="articles"
+			class="articles-section"
+			aria-labelledby="articles-title"
+		>
 			<div class="section-heading">
-				<h2 id="articles-title"><span aria-hidden="true">01 / </span>ARTICLES<span class="sr-only"> — 記事一覧</span></h2>
+				<h2 id="articles-title">
+					<span aria-hidden="true">01 / </span>ARTICLES
+					<span class="sr-only"> — 記事一覧</span>
+				</h2>
 				<span class="section-rule" aria-hidden="true"></span>
-				<span class="section-count">{String(articles.length).padStart(2, "0")} articles</span>
+				<span class="section-count">
+					{String(articles.length).padStart(2, "0")} articles
+				</span>
 			</div>
 			{articles.length > 0 ? (
 				<ul class="article-list">
-					{articles.map((article) => <ArticleCard slug={article.id} title={article.data.title} topics={article.data.topics} publishedAt={article.data.published_at} />)}
+					{articles.map((article) => (
+						<ArticleCard
+							slug={article.id}
+							title={article.data.title}
+							topics={article.data.topics}
+							publishedAt={article.data.published_at}
+						/>
+					))}
 				</ul>
-			) : <p class="empty-state">記事は準備中です。</p>}
+			) : (
+				<p class="empty-state">記事は準備中です。</p>
+			)}
 		</section>
 		<section class="about-section" aria-labelledby="projects-title">
 			<div class="section-heading">
-				<h2 id="projects-title"><span aria-hidden="true">02 / </span>PROJECTS &amp; PROFILE<span class="sr-only"> — 制作物とプロフィール</span></h2>
+				<h2 id="projects-title">
+					<span aria-hidden="true">02 / </span>PROJECTS &amp; PROFILE
+					<span class="sr-only"> — 制作物とプロフィール</span>
+				</h2>
 				<span class="section-rule" aria-hidden="true"></span>
 			</div>
 			<div class="about-grid">
 				<div class="projects">
 					<h3>つくったもの</h3>
 					<div class="project-entry">
-						<a href="https://github.com/obi1-dev/obi1.dev" target="_blank" rel="noopener noreferrer">obi1.dev <span aria-hidden="true">↗</span><span class="sr-only">（GitHub、新しいタブで開く）</span></a>
-						<p>技術ブログとポートフォリオを兼ねた、このWebサイト。Astroでつくり、Cloudflareで公開しています。</p>
+						<a
+							href="https://github.com/obi1-dev/obi1.dev"
+							target="_blank"
+							rel="noopener noreferrer"
+						>
+							obi1.dev <span aria-hidden="true">↗</span>
+							<span class="sr-only">（GitHub、新しいタブで開く）</span>
+						</a>
+						<p>
+							技術ブログとポートフォリオを兼ねた、このWebサイト。Astroでつくり、Cloudflareで公開しています。
+						</p>
 						<p class="project-stack">Astro / TypeScript / Cloudflare</p>
 					</div>
 				</div>
 				<div id="profile" class="profile">
 					<h3>プロフィール</h3>
 					<div class="profile-identity">
-						<Image src={author.image} width={144} height={144} alt="obi1のプロフィール画像" class="profile-image" loading="lazy" />
+						<Image
+							src={author.image}
+							width={144}
+							height={144}
+							alt="obi1のプロフィール画像"
+							class="profile-image"
+							loading="lazy"
+						/>
 						<div class="profile-person">
 							<p class="profile-name">{author.name}</p>
 							<p class="profile-role">{author.role}</p>
@@ -61,10 +106,23 @@ const articles = (await getCollection("articles"))
 					</div>
 					<p>{author.bio}</p>
 					<dl class="profile-facts">
-						<div><dt>書いていること</dt><dd>Web開発、インフラ、技術の記録</dd></div>
-						<div><dt>このサイト</dt><dd>技術ブログとポートフォリオ</dd></div>
+						<div>
+							<dt>書いていること</dt>
+							<dd>Web開発、インフラ、技術の記録</dd>
+						</div>
+						<div>
+							<dt>このサイト</dt>
+							<dd>技術ブログとポートフォリオ</dd>
+						</div>
 					</dl>
-					<a class="profile-link" href={author.github} target="_blank" rel="noopener noreferrer">GitHub ↗<span class="sr-only">（新しいタブで開く）</span></a>
+					<a
+						class="profile-link"
+						href={author.github}
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						GitHub ↗<span class="sr-only">（新しいタブで開く）</span>
+					</a>
 				</div>
 			</div>
 		</section>
