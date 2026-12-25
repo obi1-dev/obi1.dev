@@ -18,7 +18,7 @@ pnpm dev
 | `pnpm build` | 静的サイトを `dist/` へ生成 |
 | `pnpm build:ci` | チェックしてからビルド |
 | `pnpm preview` | ビルド済みサイトのローカルプレビュー |
-| `pnpm exec wrangler deploy --dry-run` | Cloudflareへデプロイせず設定とアセットを検証 |
+| `pnpm exec cf deploy ./dist --dry-run` | Cloudflareへデプロイせず設定とアセットを検証 |
 
 lintとフォーマットの設定は `vite.config.ts` にあります（中身はOxlintとOxfmt）。このファイルはVite+専用で、サイトのビルド設定は `astro.config.mjs` です。
 
@@ -36,7 +36,7 @@ lintとフォーマットの設定は `vite.config.ts` にあります（中身�
 
 ## 公式ドキュメント
 
-- [Wrangler: deploy](https://developers.cloudflare.com/workers/wrangler/commands/#deploy)
+- [Cloudflare CLI（cf）: Develop, build, and deploy](https://developers.cloudflare.com/cf/projects/)
 - [Worker Previews: Get started](https://developers.cloudflare.com/workers/previews/get-started/)
 - [Worker Previews: Configuration](https://developers.cloudflare.com/workers/previews/configuration/)
 - [Preview hostnames](https://developers.cloudflare.com/workers/previews/custom-domains/)

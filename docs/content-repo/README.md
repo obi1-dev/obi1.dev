@@ -11,8 +11,8 @@
 
 - ビルドとデプロイは**記事リポジトリの Actions** で行う。公開リポジトリの Actions のログと成果物は誰でも見られるため、記事を公開リポジトリの CI に通さない。
 - 記事リポジトリのワークフロー（[`deploy.yaml`](./deploy.yaml)）は、記事を checkout したあと公開リポジトリを checkout し、`CONTENT_DIR` で記事の場所を渡してビルドする。
-  - `main` への push：`wrangler deploy` で本番へ
-  - PR：`wrangler preview --name pr-<番号>` で Worker Preview を作り、PR を閉じたら削除
+  - `main` への push：`cf deploy ./dist` で本番へ
+  - PR：`cf previews deploy ./dist --preview-name pr-<番号>` で Worker Preview を作り、PR を閉じたら削除
 - アプリ側の `main` が更新されたら、[`trigger-content-deploy.yaml`](../../.github/workflows/trigger-content-deploy.yaml) が記事リポジトリのデプロイを `workflow_dispatch` で起動する。
 
 ### 記事データの読み込み先

@@ -10,8 +10,8 @@
 		"astro": "astro",
 		"check": "astro check && vp check ./src",
 		"check:write": "vp check --fix ./src",
-		"deploy": "wrangler deploy",
-		"deploy:preview": "wrangler preview"
+		"deploy": "cf deploy ./dist",
+		"deploy:preview": "cf previews deploy ./dist"
 	},
 	"dependencies": {
 		"@astrojs/check": "^0.9.12",
@@ -29,9 +29,9 @@
 	"devDependencies": {
 		"@types/hast": "^3.0.5",
 		"@types/mdast": "^4.0.4",
+		"cf": "^1.4.0",
 		"sharp": "^0.35.6",
-		"vite-plus": "^1.11.1",
-		"wrangler": "^4.173.1"
+		"vite-plus": "^1.11.1"
 	},
 	"packageManager": "pnpm@12.21.0"
 }
