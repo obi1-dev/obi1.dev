@@ -1,5 +1,5 @@
-import { getCollection } from "astro:content";
 import type { APIRoute, GetStaticPaths } from "astro";
+import { getCollection } from "astro:content";
 import { createOpenGraphImage } from "../../lib/og-image";
 
 export const getStaticPaths: GetStaticPaths = async () => {

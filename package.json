@@ -8,8 +8,8 @@
 		"build:ci": "pnpm check && pnpm build",
 		"preview": "astro preview",
 		"astro": "astro",
-		"check": "astro check && biome check ./src",
-		"check:write": "biome check --write ./src",
+		"check": "astro check && vp check ./src",
+		"check:write": "vp check --fix ./src",
 		"deploy": "cf deploy ./dist",
 		"deploy:preview": "cf previews deploy ./dist"
 	},
@@ -27,11 +27,11 @@
 		"unist-util-visit": "^5.2.0"
 	},
 	"devDependencies": {
-		"@biomejs/biome": "2.6.8",
 		"@types/hast": "^3.0.5",
 		"@types/mdast": "^4.0.4",
 		"cf": "^1.4.0",
-		"sharp": "^0.35.6"
+		"sharp": "^0.35.6",
+		"vite-plus": "^1.11.1"
 	},
 	"packageManager": "pnpm@12.21.0"
 }

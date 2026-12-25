@@ -35,7 +35,9 @@ const formattedDate = publishedAt
 <Layout title={title} ogImage={ogImage}>
 	<main id="main-content" class="article-shell">
 		<article class="article-main">
-			<a class="article-back" href="/#articles">← 記事一覧へ</a>
+			<a class="article-back" href="/#articles">
+				← 記事一覧へ
+			</a>
 			<header class="article-heading">
 				<h1>{title}</h1>
 				<div class="article-meta">
@@ -55,7 +57,12 @@ const formattedDate = publishedAt
 						<nav aria-label="この記事の目次">
 							<ol class="toc-list">
 								{tableOfContents.map((heading) => (
-									<li class:list={["toc-item", { "toc-item-sub": heading.depth === 3 }]}>
+									<li
+										class:list={[
+											"toc-item",
+											{ "toc-item-sub": heading.depth === 3 },
+										]}
+									>
 										<a href={`#${heading.slug}`}>{heading.text}</a>
 									</li>
 								))}
@@ -76,7 +83,9 @@ const formattedDate = publishedAt
 				<p>目次</p>
 				<ol class="toc-list">
 					{tableOfContents.map((heading) => (
-						<li class:list={["toc-item", { "toc-item-sub": heading.depth === 3 }]}>
+						<li
+							class:list={["toc-item", { "toc-item-sub": heading.depth === 3 }]}
+						>
 							<a href={`#${heading.slug}`}>{heading.text}</a>
 						</li>
 					))}
