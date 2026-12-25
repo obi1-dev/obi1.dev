@@ -1,6 +1,6 @@
 # 記事リポジトリ（非公開）の .github/workflows/deploy.yaml に置くワークフロー。
 #
-# - main への push とアプリ側からの workflow_dispatch: 本番へ wrangler deploy
+# - main への push とアプリ側からの workflow_dispatch: 本番へ cf deploy
 # - PR: Worker Preview（pr-<番号>）を作成・更新し、閉じたら削除
 #
 # 必要なシークレット: CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID
@@ -27,7 +27,7 @@ concurrency:
 
 env:
   SITE_REPOSITORY: obi1-dev/obi1.dev
-  WRANGLER_SEND_METRICS: "false"
+  CF_SEND_TELEMETRY: "false"
 
 jobs:
   deploy:
@@ -67,7 +67,7 @@ jobs:
       - name: Deploy (production)
         if: ${{ github.event_name != 'pull_request' }}
         working-directory: site
-        run: pnpm exec wrangler deploy
+        run: pnpm exec cf deploy ./dist
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -75,7 +75,7 @@ jobs:
       - name: Deploy (preview)
         if: ${{ github.event_name == 'pull_request' }}
         working-directory: site
-        run: pnpm exec wrangler preview --name "pr-${{ github.event.pull_request.number }}"
+        run: pnpm exec cf previews deploy ./dist --preview-name "pr-${{ github.event.pull_request.number }}"
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -97,7 +97,7 @@ jobs:
       - run: |
           npm install --global "$(node -p "require('./package.json').packageManager")"
           pnpm install --frozen-lockfile
-          pnpm exec wrangler preview delete --name "pr-${{ github.event.pull_request.number }}" --skip-confirmation
+          pnpm exec cf previews delete "pr-${{ github.event.pull_request.number }}" --worker p-obi1-dev --force
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

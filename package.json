@@ -10,8 +10,8 @@
 		"astro": "astro",
 		"check": "astro check && biome check ./src",
 		"check:write": "biome check --write ./src",
-		"deploy": "wrangler deploy",
-		"deploy:preview": "wrangler preview"
+		"deploy": "cf deploy ./dist",
+		"deploy:preview": "cf previews deploy ./dist"
 	},
 	"dependencies": {
 		"@astrojs/check": "^0.9.12",
@@ -30,8 +30,8 @@
 		"@biomejs/biome": "2.6.8",
 		"@types/hast": "^3.0.5",
 		"@types/mdast": "^4.0.4",
-		"sharp": "^0.35.6",
-		"wrangler": "^4.173.1"
+		"cf": "^1.4.0",
+		"sharp": "^0.35.6"
 	},
 	"packageManager": "pnpm@12.21.0"
 }
