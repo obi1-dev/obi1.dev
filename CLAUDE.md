@@ -40,7 +40,8 @@
 
 ## コマンド
 
-- `pnpm dev` / `pnpm build` / `pnpm check`（astro check と biome）
+- `pnpm dev` / `pnpm build` / `pnpm check`（astro check と Vite+ の `vp check`）。自動修正は `pnpm check:write`
+- lint・フォーマットの設定は `vite.config.ts`（Vite+ 専用。Astro のビルドは読まない）
 - 記事と画像は非公開の記事リポジトリ `obi1-dev/obi1.dev-articles` にある。このリポジトリにはダミー記事（`fixtures/`）だけを置く。
 - 記事の読み込み先は `src/lib/content-dir.ts`（`CONTENT_DIR` → `content/` → `fixtures/`）。本物の記事で試すときは記事リポジトリを `content/` に clone する。
 - デプロイは記事リポジトリの GitHub Actions が行う。このリポジトリの `main` 更新は `trigger-content-deploy.yaml` が記事リポジトリのデプロイを起動する。構成は `docs/content-repo/README.md`。

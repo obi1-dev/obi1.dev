@@ -13,11 +13,14 @@ pnpm dev
 
 | コマンド | 用途 |
 | --- | --- |
-| `pnpm check` | Astroの型チェックとBiomeの検証 |
+| `pnpm check` | Astroの型チェックとVite+（`vp check`）のlint・フォーマット検証 |
+| `pnpm check:write` | フォーマットと自動修正できるlintを適用 |
 | `pnpm build` | 静的サイトを `dist/` へ生成 |
 | `pnpm build:ci` | チェックしてからビルド |
 | `pnpm preview` | ビルド済みサイトのローカルプレビュー |
 | `pnpm exec wrangler deploy --dry-run` | Cloudflareへデプロイせず設定とアセットを検証 |
+
+lintとフォーマットの設定は `vite.config.ts` にあります（中身はOxlintとOxfmt）。このファイルはVite+専用で、サイトのビルド設定は `astro.config.mjs` です。
 
 ## 記事データ
 

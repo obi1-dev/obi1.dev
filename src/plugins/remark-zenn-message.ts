@@ -114,7 +114,7 @@ function findClosingNode(
 ): number {
 	for (let i = startIndex; i < children.length; i++) {
 		const text = getParagraphText(children[i]);
-		if (text !== null && text.trim() === ":::") return i;
+		if (text?.trim() === ":::") return i;
 	}
 	return -1;
 }
