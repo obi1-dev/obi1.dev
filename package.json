@@ -23,7 +23,7 @@
 		"astro": "^7.5.3",
 		"satori": "^0.67.1",
 		"tailwindcss": "^4.3.5",
-		"typescript": "^6.0.3",
+		"typescript": "^7.1.2",
 		"unist-util-visit": "^5.2.0"
 	},
 	"devDependencies": {
